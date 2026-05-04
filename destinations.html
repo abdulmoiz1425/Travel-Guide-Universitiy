@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinations — Pakistan Travel Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-custom navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <div class="brand-icon"><i class="fas fa-compass"></i></div>
+        Pak<span>Travel</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="destinations.html"><i class="fas fa-map-marker-alt me-1"></i>Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="trip-planner.html"><i class="fas fa-route me-1"></i>Trip Planner</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn-primary-custom" href="trip-planner.html"><i class="fas fa-paper-plane me-1"></i> Start Planning</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <div class="page-header">
+    <div class="container">
+      <h1><i class="fas fa-map-marked-alt me-2"></i>All Destinations</h1>
+      <p>Explore Pakistan's most breathtaking places — from mountains to monuments</p>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <section class="section-pad">
+    <div class="container">
+
+      <!-- Search & Filter Bar -->
+      <div class="search-filter-bar">
+        <div class="row g-3 align-items-end">
+          <div class="col-lg-5 col-md-12">
+            <label class="form-label-custom">Search Destinations</label>
+            <div class="search-input-wrap">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" class="form-control-custom" id="searchInput"
+                placeholder="Search by name, city, or keyword..." />
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label-custom">Filter by Region</label>
+            <select class="form-select-custom" id="regionFilter">
+              <option value="all">All Regions</option>
+              <option value="northern">Northern Areas</option>
+              <option value="punjab">Punjab</option>
+              <option value="sindh">Sindh</option>
+              <option value="kpk">Khyber Pakhtunkhwa</option>
+              <option value="balochistan">Balochistan</option>
+            </select>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label-custom">Filter by Type</label>
+            <select class="form-select-custom" id="typeFilter">
+              <option value="all">All Types</option>
+              <option value="natural">Natural</option>
+              <option value="historical">Historical</option>
+              <option value="cultural">Cultural</option>
+            </select>
+          </div>
+          <div class="col-lg-1 col-md-12">
+            <button class="btn-secondary-custom w-100" id="clearFilters" style="padding:10px 12px;">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <p class="results-count" id="resultsCount">Showing <span id="countNum">12</span> destinations</p>
+
+      <!-- Destinations Grid -->
+      <div class="row g-4" id="destinationsGrid">
+
+        <!-- Destination 1 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="hunza valley" data-region="northern" data-type="natural">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/hunza.jpg" alt="Hunza Valley" loading="lazy" />
+              <span class="dest-card-badge">Natural</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Northern Areas</div>
+              <h5 class="dest-card-title">Hunza Valley</h5>
+              <p class="dest-card-desc">A breathtaking valley surrounded by towering peaks, ancient forts, and vibrant apricot orchards with glacier views.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-mountain"></i> Natural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 2 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="lahore city of gardens" data-region="punjab" data-type="historical">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/lahore.jpg" alt="Lahore" loading="lazy" />
+              <span class="dest-card-badge">Historical</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Punjab</div>
+              <h5 class="dest-card-title">Lahore — City of Gardens</h5>
+              <p class="dest-card-desc">Pakistan's cultural capital featuring Mughal architecture, vibrant food streets, and rich Mughal history.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-landmark"></i> Historical</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 3 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="fairy meadows nanga parbat" data-region="northern" data-type="natural">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/fairy-meadows.jpg" alt="Fairy Meadows" loading="lazy" />
+              <span class="dest-card-badge">Natural</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Gilgit-Baltistan</div>
+              <h5 class="dest-card-title">Fairy Meadows</h5>
+              <p class="dest-card-desc">A magical alpine meadow at the base of Nanga Parbat — the world's ninth highest mountain.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-mountain"></i> Natural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 4 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="mohenjo-daro indus civilization" data-region="sindh" data-type="historical">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/mohenjo-daro.jpg" alt="Mohenjo-daro" loading="lazy" />
+              <span class="dest-card-badge">Historical</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Sindh</div>
+              <h5 class="dest-card-title">Mohenjo-daro</h5>
+              <p class="dest-card-desc">One of the world's earliest urban settlements — a UNESCO World Heritage Site dating back 4,500 years.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-monument"></i> Historical</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 5 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="swat valley switzerland pakistan" data-region="kpk" data-type="natural">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/swat.jpg" alt="Swat Valley" loading="lazy" />
+              <span class="dest-card-badge">Natural</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Khyber Pakhtunkhwa</div>
+              <h5 class="dest-card-title">Swat Valley</h5>
+              <p class="dest-card-desc">Called the "Switzerland of Pakistan" — lush valleys, crystal rivers, and ancient Buddhist ruins.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-leaf"></i> Natural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 6 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="karachi city of lights beaches" data-region="sindh" data-type="cultural">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/karachi.jpg" alt="Karachi" loading="lazy" />
+              <span class="dest-card-badge">Cultural</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Sindh</div>
+              <h5 class="dest-card-title">Karachi — City of Lights</h5>
+              <p class="dest-card-desc">Pakistan's largest city with stunning beaches, diverse cuisine, and a vibrant cosmopolitan culture.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-city"></i> Cultural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 7 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="skardu baltistan k2 lakes" data-region="northern" data-type="natural">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/skardu.jpg" alt="Skardu" loading="lazy" />
+              <span class="dest-card-badge">Natural</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Gilgit-Baltistan</div>
+              <h5 class="dest-card-title">Skardu</h5>
+              <p class="dest-card-desc">Gateway to K2 and world's highest peaks. Home to Shangrila Resort, Satpara Lake, and Shigar Fort.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-mountain"></i> Natural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 8 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="badshahi mosque lahore mughal" data-region="punjab" data-type="historical">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/badshahi.jpg" alt="Badshahi Mosque" loading="lazy" />
+              <span class="dest-card-badge">Historical</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Punjab</div>
+              <h5 class="dest-card-title">Badshahi Mosque</h5>
+              <p class="dest-card-desc">One of the world's largest mosques, a Mughal masterpiece built in 1673 by Emperor Aurangzeb.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-mosque"></i> Historical</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 9 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="naran kaghan valley lakes" data-region="kpk" data-type="natural">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/naran.jpg" alt="Naran Kaghan" loading="lazy" />
+              <span class="dest-card-badge">Natural</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Khyber Pakhtunkhwa</div>
+              <h5 class="dest-card-title">Naran & Kaghan Valley</h5>
+              <p class="dest-card-desc">Home to the turquoise Saiful Malook Lake and majestic alpine scenery loved by trekkers.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-water"></i> Natural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 10 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="taxila gandhara ruins buddhist" data-region="punjab" data-type="historical">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/taxila.jpg" alt="Taxila" loading="lazy" />
+              <span class="dest-card-badge">Historical</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Punjab</div>
+              <h5 class="dest-card-title">Taxila — Gandhara Ruins</h5>
+              <p class="dest-card-desc">Ancient city of the Gandhara civilization — a UNESCO site with Buddhist monasteries and ruins over 3,000 years old.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-monument"></i> Historical</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 11 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="quetta balochistan ziarat juniper" data-region="balochistan" data-type="natural">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/quetta.jpg" alt="Quetta" loading="lazy" />
+              <span class="dest-card-badge">Natural</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Balochistan</div>
+              <h5 class="dest-card-title">Quetta & Ziarat</h5>
+              <p class="dest-card-desc">Known as the "Fruit Garden of Pakistan" — famous for its juniper forests, apple orchards, and cool climate.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-tree"></i> Natural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 12 -->
+        <div class="col-lg-4 col-md-6 dest-item"
+             data-name="islamabad margalla hills capital" data-region="punjab" data-type="cultural">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/islamabad.jpg" alt="Islamabad" loading="lazy" />
+              <span class="dest-card-badge">Cultural</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Federal Capital</div>
+              <h5 class="dest-card-title">Islamabad</h5>
+              <p class="dest-card-desc">Pakistan's modern capital, beautifully planned with the Margalla Hills, Faisal Mosque, and Daman-e-Koh.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-city"></i> Cultural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+
+      <!-- No Results Message -->
+      <div class="no-results hidden" id="noResults">
+        <i class="fas fa-search-minus"></i>
+        <h5 style="color:var(--primary); margin-bottom:0.5rem;">No destinations found</h5>
+        <p>Try adjusting your search or filters to find what you're looking for.</p>
+        <button class="btn-secondary-custom mt-2" onclick="document.getElementById('clearFilters').click()">
+          <i class="fas fa-times me-1"></i> Clear Filters
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="brand-icon"><i class="fas fa-compass"></i></div>
+            Pak<span>Travel</span>
+          </div>
+          <p class="footer-desc">Your ultimate guide to exploring Pakistan's extraordinary destinations.</p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="trip-planner.html">Trip Planner</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Explore Regions</h6>
+          <ul class="footer-links">
+            <li><a href="#">Northern Areas</a></li>
+            <li><a href="#">Punjab</a></li>
+            <li><a href="#">Sindh</a></li>
+            <li><a href="#">Balochistan</a></li>
+            <li><a href="#">Khyber Pakhtunkhwa</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Contact Us</h6>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@paktravel.guide</span></div>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Lahore, Pakistan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 PakTravel Guide. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/main.js"></script>
+</body>
+</html>

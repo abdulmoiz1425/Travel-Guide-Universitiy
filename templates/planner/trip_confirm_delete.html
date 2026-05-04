@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Trip — Pakistan Travel Guide{% endblock %}
+
+{% block content %}
+<section class="section-pad">
+  <div class="container" style="max-width:520px;">
+    <div class="planner-form-card text-center">
+      <div style="font-size:3rem; color:var(--danger); margin-bottom:1rem;">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <h4 style="color:var(--primary); margin-bottom:0.6rem;">Delete Trip?</h4>
+      <p style="color:var(--dark-text); margin-bottom:0.4rem;">
+        Are you sure you want to delete <strong>"{{ trip.trip_name }}"</strong>?
+      </p>
+      <p style="color:var(--gray-text); font-size:0.85rem; margin-bottom:2rem;">
+        This will permanently remove the trip, its itinerary, and all budget items.
+      </p>
+      <div class="d-flex gap-3 justify-content-center">
+        <a href="{% url 'trip-detail' trip.pk %}" class="btn-secondary-custom">
+          <i class="fas fa-times me-1"></i>Cancel
+        </a>
+        <form method="POST">
+          {% csrf_token %}
+          <button type="submit" class="btn-danger-custom" style="padding:12px 28px;">
+            <i class="fas fa-trash me-1"></i>Yes, Delete Trip
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

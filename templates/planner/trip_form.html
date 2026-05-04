@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create a Trip — Pakistan Travel Guide{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-route me-2"></i>Create a New Trip</h1>
+    <p>Plan your perfect Pakistan adventure — set destinations, dates, and travelers</p>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+
+      <!-- Form -->
+      <div class="col-lg-7">
+        <div class="planner-form-card">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;flex-shrink:0;">
+              <i class="fas fa-route"></i>
+            </div>
+            <div>
+              <h4 style="margin:0; font-size:1.2rem; color:var(--primary);">Trip Details</h4>
+              <p style="margin:0; font-size:0.82rem; color:var(--gray-text);">Fill in all fields to create your trip</p>
+            </div>
+          </div>
+
+          {% if form.non_field_errors %}
+          <div class="alert alert-danger" style="border-radius:8px; font-size:0.88rem;">
+            {% for error in form.non_field_errors %}<p style="margin:0;">{{ error }}</p>{% endfor %}
+          </div>
+          {% endif %}
+
+          <form method="POST" novalidate>
+            {% csrf_token %}
+
+            <!-- Trip Name -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="{{ form.trip_name.id_for_label }}">
+                Trip Name <span style="color:var(--danger);">*</span>
+              </label>
+              {{ form.trip_name }}
+              {% if form.trip_name.errors %}
+              <div class="form-error show">
+                <i class="fas fa-exclamation-circle me-1"></i>{{ form.trip_name.errors.0 }}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Destinations -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="{{ form.destinations.id_for_label }}">
+                Select Destinations <span style="color:var(--danger);">*</span>
+              </label>
+              {{ form.destinations }}
+              <div class="form-hint">
+                <i class="fas fa-info-circle me-1"></i>
+                Hold <kbd>Ctrl</kbd> (Windows) or <kbd>Cmd</kbd> (Mac) to select multiple destinations.
+              </div>
+              {% if form.destinations.errors %}
+              <div class="form-error show">
+                <i class="fas fa-exclamation-circle me-1"></i>{{ form.destinations.errors.0 }}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Dates -->
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="{{ form.start_date.id_for_label }}">
+                    Start Date <span style="color:var(--danger);">*</span>
+                  </label>
+                  {{ form.start_date }}
+                  {% if form.start_date.errors %}
+                  <div class="form-error show">
+                    <i class="fas fa-exclamation-circle me-1"></i>{{ form.start_date.errors.0 }}
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="{{ form.end_date.id_for_label }}">
+                    End Date <span style="color:var(--danger);">*</span>
+                  </label>
+                  {{ form.end_date }}
+                  {% if form.end_date.errors %}
+                  <div class="form-error show">
+                    <i class="fas fa-exclamation-circle me-1"></i>{{ form.end_date.errors.0 }}
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Travelers -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="{{ form.travelers.id_for_label }}">
+                Number of Travelers <span style="color:var(--danger);">*</span>
+              </label>
+              {{ form.travelers }}
+              {% if form.travelers.errors %}
+              <div class="form-error show">
+                <i class="fas fa-exclamation-circle me-1"></i>{{ form.travelers.errors.0 }}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="d-flex gap-3 mt-4">
+              <button type="submit" class="btn-primary-custom flex-fill" style="text-align:center;">
+                <i class="fas fa-paper-plane me-2"></i>Create Trip & Build Itinerary
+              </button>
+              <a href="{% url 'trip-list' %}" class="btn-secondary-custom" style="white-space:nowrap;">
+                <i class="fas fa-list me-2"></i>My Trips
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4 col-md-8">
+        <div class="info-card mb-4">
+          <div class="info-card-title"><i class="fas fa-question-circle"></i> How It Works</div>
+          <div class="d-flex flex-column gap-3">
+            {% for step in steps %}
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">{{ forloop.counter }}</div>
+              <div>
+                <strong style="font-size:0.9rem; color:var(--primary);">{{ step.title }}</strong>
+                <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">{{ step.desc }}</p>
+              </div>
+            </div>
+            {% empty %}
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">1</div>
+              <div><strong style="font-size:0.9rem; color:var(--primary);">Create your trip</strong>
+              <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">Name your trip, pick destinations, and set your travel dates.</p></div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">2</div>
+              <div><strong style="font-size:0.9rem; color:var(--primary);">Build your itinerary</strong>
+              <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">Add day-by-day activities, times, and notes for each destination.</p></div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">3</div>
+              <div><strong style="font-size:0.9rem; color:var(--primary);">Track your budget</strong>
+              <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">Add expenses by category and see your total trip cost instantly.</p></div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">4</div>
+              <div><strong style="font-size:0.9rem; color:var(--primary);">Travel & enjoy!</strong>
+              <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">Your trip is saved and accessible anytime from My Trips.</p></div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

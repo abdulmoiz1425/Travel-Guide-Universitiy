@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pakistan Travel Guide & Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-custom navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <div class="brand-icon"><i class="fas fa-compass"></i></div>
+        Pak<span>Travel</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i>Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="destinations.html"><i class="fas fa-map-marker-alt me-1"></i>Destinations</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="trip-planner.html"><i class="fas fa-route me-1"></i>Trip Planner</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn-primary-custom" href="trip-planner.html">
+              <i class="fas fa-paper-plane me-1"></i> Start Planning
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-content">
+          <div class="hero-badge"><i class="fas fa-star me-1"></i> Pakistan's #1 Travel Guide</div>
+          <h1 class="hero-title">
+            Discover the<br>
+            <span class="highlight">Hidden Wonders</span><br>
+            of Pakistan
+          </h1>
+          <p class="hero-subtitle">
+            From the snow-capped peaks of the Karakoram to the ancient ruins of Mohenjo-daro,
+            explore over 50+ breathtaking destinations across Pakistan. Plan your perfect trip today.
+          </p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="destinations.html" class="btn-primary-custom">
+              <i class="fas fa-compass me-2"></i>Explore Destinations
+            </a>
+            <a href="trip-planner.html" class="btn-secondary-custom" style="background:transparent; border-color:rgba(255,255,255,0.6); color:#fff;">
+              <i class="fas fa-map me-2"></i>Plan a Trip
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="stat-num">50+</span>
+              <span class="stat-label">Destinations</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-num">4</span>
+              <span class="stat-label">Regions</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-num">1K+</span>
+              <span class="stat-label">Travelers</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-num">Free</span>
+              <span class="stat-label">Planning</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 mt-5 mt-lg-0 hero-image-wrap">
+          <div class="hero-image-grid">
+            <div>
+              <div class="hero-img-card mb-3">
+                <img src="static/images/hunza.jpg" alt="Hunza Valley" />
+              </div>
+              <div class="hero-img-card">
+                <img src="static/images/lahore.jpg" alt="Badshahi Mosque" />
+              </div>
+            </div>
+            <div class="mt-4">
+              <div class="hero-img-card tall">
+                <img src="static/images/skardu.jpg" alt="K2 Mountain" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED DESTINATIONS ===== -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="hero-badge" style="background:rgba(26,60,94,0.08); border-color:var(--primary); color:var(--primary);">
+          <i class="fas fa-fire me-1"></i> Top Picks
+        </div>
+        <h2 class="section-title mt-3">Featured Destinations</h2>
+        <div class="divider center"></div>
+        <p class="section-subtitle">Handpicked destinations that showcase Pakistan's extraordinary diversity</p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/hunza.jpg" alt="Hunza Valley" loading="lazy" />
+              <span class="dest-card-badge">Northern</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Northern Areas</div>
+              <h5 class="dest-card-title">Hunza Valley</h5>
+              <p class="dest-card-desc">A breathtaking valley surrounded by towering peaks, ancient forts, and vibrant apricot orchards.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-mountain"></i> Natural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/lahore.jpg" alt="Lahore" loading="lazy" />
+              <span class="dest-card-badge">Central</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Punjab</div>
+              <h5 class="dest-card-title">Lahore — City of Gardens</h5>
+              <p class="dest-card-desc">Pakistan's cultural capital featuring Mughal architecture, vibrant food streets, and rich history.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-landmark"></i> Historical</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/fairy-meadows.jpg" alt="Fairy Meadows" loading="lazy" />
+              <span class="dest-card-badge">Northern</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Gilgit-Baltistan</div>
+              <h5 class="dest-card-title">Fairy Meadows</h5>
+              <p class="dest-card-desc">A magical alpine meadow at the base of Nanga Parbat — the world's ninth highest mountain.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-mountain"></i> Natural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/mohenjo-daro.jpg" alt="Mohenjo-daro" loading="lazy" />
+              <span class="dest-card-badge">Southern</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Sindh</div>
+              <h5 class="dest-card-title">Mohenjo-daro</h5>
+              <p class="dest-card-desc">One of the world's earliest urban settlements — a UNESCO World Heritage Site dating back 4,500 years.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-monument"></i> Historical</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/swat.jpg" alt="Swat Valley" loading="lazy" />
+              <span class="dest-card-badge">Northern</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Khyber Pakhtunkhwa</div>
+              <h5 class="dest-card-title">Swat Valley</h5>
+              <p class="dest-card-desc">Called the "Switzerland of Pakistan" — lush green valleys, crystal rivers, and ancient Buddhist ruins.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-leaf"></i> Natural & Cultural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="dest-card">
+            <div class="dest-card-img">
+              <img src="static/images/karachi.jpg" alt="Karachi" loading="lazy" />
+              <span class="dest-card-badge">Southern</span>
+            </div>
+            <div class="dest-card-body">
+              <div class="dest-card-region"><i class="fas fa-map-pin"></i> Sindh</div>
+              <h5 class="dest-card-title">Karachi — City of Lights</h5>
+              <p class="dest-card-desc">Pakistan's largest city and economic hub with stunning beaches, diverse cuisine, and vibrant nightlife.</p>
+              <div class="dest-card-footer">
+                <span class="dest-card-type"><i class="fas fa-city"></i> Cultural</span>
+                <a href="destination-detail.html" class="dest-card-link">View Details <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="destinations.html" class="btn-secondary-custom">
+          <i class="fas fa-th-large me-2"></i>View All Destinations
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="section-pad bg-light-custom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Why Choose PakTravel?</h2>
+        <div class="divider center"></div>
+        <p class="section-subtitle">Everything you need to plan the perfect Pakistan adventure</p>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <h4>Curated Destinations</h4>
+            <p>Discover 50+ handpicked destinations across all four regions of Pakistan, from mountains to deserts.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+            <h4>Smart Trip Planner</h4>
+            <p>Build day-by-day itineraries, add activities, and organize your entire trip in one place — completely free.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+            <h4>Budget Calculator</h4>
+            <p>Track all your travel expenses by category — transport, hotels, food — and see your total budget instantly.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-map"></i></div>
+            <h4>Interactive Maps</h4>
+            <p>View exact locations on Google Maps for every destination, making navigation easier than ever.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 offset-lg-0">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-clock"></i></div>
+            <h4>Best Time to Visit</h4>
+            <p>Know the ideal season to visit each destination so you never miss out on the best experience.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+            <h4>Expert Travel Tips</h4>
+            <p>Get practical tips from experienced travelers — what to pack, what to eat, and what to watch out for.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-filter"></i></div>
+            <h4>Smart Filters</h4>
+            <p>Filter destinations by region and type — Natural, Historical, Cultural — to find exactly what you're looking for.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+            <h4>Mobile Friendly</h4>
+            <p>Access your travel plans on any device — desktop, tablet, or phone — with a fully responsive design.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="section-pad" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary));">
+    <div class="container text-center text-white">
+      <h2 style="color:#fff; font-size:2rem; font-weight:800; margin-bottom:1rem;">
+        Ready to Explore Pakistan?
+      </h2>
+      <p style="color:rgba(255,255,255,0.78); max-width:500px; margin:0 auto 2rem; font-size:1rem; line-height:1.7;">
+        Start planning your dream trip today. Browse destinations, build your itinerary, and calculate your budget — all for free.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="destinations.html" class="btn-primary-custom">
+          <i class="fas fa-compass me-2"></i>Explore Now
+        </a>
+        <a href="trip-planner.html" class="btn-outline-accent">
+          <i class="fas fa-plus me-2"></i>Create a Trip
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="brand-icon"><i class="fas fa-compass"></i></div>
+            Pak<span>Travel</span>
+          </div>
+          <p class="footer-desc">
+            Your ultimate guide to exploring Pakistan. Discover breathtaking destinations, plan your itinerary, and create unforgettable memories across the Land of the Pure.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="trip-planner.html">Trip Planner</a></li>
+            <li><a href="trip-list.html">My Trips</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Explore Regions</h6>
+          <ul class="footer-links">
+            <li><a href="destinations.html">Northern Areas</a></li>
+            <li><a href="destinations.html">Punjab</a></li>
+            <li><a href="destinations.html">Sindh</a></li>
+            <li><a href="destinations.html">Balochistan</a></li>
+            <li><a href="destinations.html">Khyber Pakhtunkhwa</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Contact Us</h6>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>info@paktravel.guide</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Lahore, Punjab, Pakistan</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon – Fri: 9 AM – 6 PM PKT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 PakTravel Guide. All rights reserved. &nbsp;|&nbsp; Built with ❤️ for Pakistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/main.js"></script>
+</body>
+</html>

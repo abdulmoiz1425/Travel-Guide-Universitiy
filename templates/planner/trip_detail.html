@@ -1,0 +1,286 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ trip.trip_name }} — Trip Detail{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div style="background:var(--gray-light); border-bottom:1px solid var(--gray-mid);">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-custom">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'trip-list' %}">My Trips</a></li>
+        <li class="breadcrumb-item active">{{ trip.trip_name }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Summary Panel -->
+    <div class="summary-panel">
+      <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-3">
+        <div>
+          <h3><i class="fas fa-route me-2"></i>{{ trip.trip_name }}</h3>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.85rem; color:rgba(255,255,255,0.8); margin-top:6px;">
+            <span><i class="fas fa-map-marker-alt me-1" style="color:var(--accent);"></i>
+              {% for d in trip.destinations.all %}{{ d.name }}{% if not forloop.last %} · {% endif %}{% endfor %}
+            </span>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="{% url 'trip-list' %}" class="btn-outline-accent" style="font-size:0.82rem; padding:8px 16px;">
+            <i class="fas fa-arrow-left me-1"></i>Back
+          </a>
+          <form method="POST" action="{% url 'trip-delete' trip.pk %}" style="display:inline;"
+                onsubmit="return confirm('Delete this trip? This cannot be undone.');">
+            {% csrf_token %}
+            <button type="submit" class="btn-danger-custom" style="font-size:0.82rem; padding:8px 16px;">
+              <i class="fas fa-trash me-1"></i>Delete
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="s-value">{{ trip.start_date|date:"M j" }}</span>
+          <span class="s-label">Start Date</span>
+        </div>
+        <div class="summary-item">
+          <span class="s-value">{{ trip.end_date|date:"M j" }}</span>
+          <span class="s-label">End Date</span>
+        </div>
+        <div class="summary-item">
+          <span class="s-value">{{ trip.num_days }}</span>
+          <span class="s-label">Days</span>
+        </div>
+        <div class="summary-item">
+          <span class="s-value">{{ trip.travelers }}</span>
+          <span class="s-label">Travelers</span>
+        </div>
+        <div class="summary-item">
+          <span class="s-value">{{ trip.destinations.count }}</span>
+          <span class="s-label">Destinations</span>
+        </div>
+        <div class="summary-item">
+          <span class="s-value">PKR {{ total_budget|floatformat:0 }}</span>
+          <span class="s-label">Total Budget</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Left: Itinerary -->
+      <div class="col-lg-7">
+
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h4 style="color:var(--primary); margin:0;">
+            <i class="fas fa-calendar-alt me-2" style="color:var(--accent);"></i>Itinerary
+          </h4>
+          <button class="btn-primary-custom" style="font-size:0.82rem; padding:8px 16px;"
+                  onclick="toggleAddItemForm()">
+            <i class="fas fa-plus me-1"></i>Add Activity
+          </button>
+        </div>
+
+        <!-- Add Activity Form -->
+        <div class="add-item-form hidden" id="addItemForm">
+          <h6 style="color:var(--primary); margin-bottom:1rem; font-size:0.92rem;">
+            <i class="fas fa-plus-circle me-2" style="color:var(--accent);"></i>Add New Activity
+          </h6>
+          <form method="POST" action="{% url 'add-itinerary-item' trip.pk %}">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label class="form-label-custom">Day <span style="color:var(--danger);">*</span></label>
+                {{ itinerary_form.day_number }}
+              </div>
+              <div class="col-md-5">
+                <label class="form-label-custom">Activity <span style="color:var(--danger);">*</span></label>
+                {{ itinerary_form.activity }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label-custom">Destination</label>
+                {{ itinerary_form.destination }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label-custom">Time (optional)</label>
+                {{ itinerary_form.time }}
+              </div>
+              <div class="col-md-8">
+                <label class="form-label-custom">Notes (optional)</label>
+                {{ itinerary_form.notes }}
+              </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+              <button type="submit" class="btn-primary-custom" style="font-size:0.85rem; padding:9px 20px;">
+                <i class="fas fa-check me-1"></i>Add Activity
+              </button>
+              <button type="button" class="btn-secondary-custom" style="font-size:0.85rem; padding:9px 20px;"
+                      onclick="toggleAddItemForm()">
+                <i class="fas fa-times me-1"></i>Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Itinerary Days -->
+        {% if items_by_day %}
+          {% for day, activities in items_by_day.items %}
+          <div class="itinerary-day">
+            <div class="itinerary-day-header">
+              <span class="day-number-badge">{{ day }}</span>
+              Day {{ day }}
+            </div>
+            {% for item in activities %}
+            <div class="itinerary-item">
+              {% if item.time %}
+              <div class="itinerary-item-time">{{ item.time|time:"H:i" }}</div>
+              {% else %}
+              <div class="itinerary-item-time">--:--</div>
+              {% endif %}
+              <div class="itinerary-item-info">
+                <div class="activity">{{ item.activity }}</div>
+                <div class="dest-note">
+                  {% if item.destination %}<i class="fas fa-map-pin me-1"></i>{{ item.destination.name }}{% endif %}
+                  {% if item.notes %}&nbsp;·&nbsp; {{ item.notes }}{% endif %}
+                </div>
+              </div>
+              <form method="POST" action="{% url 'delete-itinerary-item' item.pk %}" style="display:inline;"
+                    onsubmit="return confirm('Remove this activity?');">
+                {% csrf_token %}
+                <button type="submit" class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        {% else %}
+          <div style="text-align:center; padding:40px; background:var(--gray-light); border-radius:var(--border-radius); border:2px dashed var(--gray-mid);">
+            <i class="fas fa-calendar-plus" style="font-size:2rem; color:var(--gray-mid); margin-bottom:0.8rem; display:block;"></i>
+            <p style="color:var(--gray-text); font-size:0.9rem;">No activities yet. Click "Add Activity" to start building your itinerary.</p>
+          </div>
+        {% endif %}
+
+      </div>
+
+      <!-- Right: Budget -->
+      <div class="col-lg-5">
+
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h4 style="color:var(--primary); margin:0;">
+            <i class="fas fa-wallet me-2" style="color:var(--accent);"></i>Budget Tracker
+          </h4>
+          <button class="btn-primary-custom" style="font-size:0.82rem; padding:8px 16px;"
+                  onclick="toggleAddBudgetForm()">
+            <i class="fas fa-plus me-1"></i>Add Expense
+          </button>
+        </div>
+
+        <!-- Add Budget Form -->
+        <div class="add-item-form hidden" id="addBudgetForm">
+          <h6 style="color:var(--primary); margin-bottom:1rem; font-size:0.92rem;">
+            <i class="fas fa-plus-circle me-2" style="color:var(--accent);"></i>Add Budget Item
+          </h6>
+          <form method="POST" action="{% url 'add-budget-item' trip.pk %}">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label-custom">Category <span style="color:var(--danger);">*</span></label>
+                {{ budget_form.category }}
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">Description <span style="color:var(--danger);">*</span></label>
+                {{ budget_form.description }}
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">Estimated Cost (PKR) <span style="color:var(--danger);">*</span></label>
+                {{ budget_form.estimated_cost }}
+              </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+              <button type="submit" class="btn-primary-custom" style="font-size:0.85rem; padding:9px 20px;">
+                <i class="fas fa-check me-1"></i>Add Item
+              </button>
+              <button type="button" class="btn-secondary-custom" style="font-size:0.85rem; padding:9px 20px;"
+                      onclick="toggleAddBudgetForm()">
+                <i class="fas fa-times me-1"></i>Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Budget Table -->
+        {% if trip.budget_items.all %}
+        <div style="overflow-x:auto; border-radius:var(--border-radius); box-shadow:var(--shadow-sm); border:1px solid var(--gray-mid);">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th style="text-align:right;">PKR</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in trip.budget_items.all %}
+              <tr>
+                <td>
+                  <span class="budget-category-badge cat-{{ item.category|lower }}">
+                    {{ item.category }}
+                  </span>
+                </td>
+                <td>{{ item.description }}</td>
+                <td style="text-align:right; font-weight:600;">{{ item.estimated_cost|floatformat:0 }}</td>
+                <td style="text-align:center;">
+                  <form method="POST" action="{% url 'delete-budget-item' item.pk %}" style="display:inline;"
+                        onsubmit="return confirm('Remove this budget item?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-danger-custom" style="padding:4px 9px; font-size:0.75rem;">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot>
+              <tr class="budget-total-row">
+                <td colspan="2"><strong><i class="fas fa-calculator me-2"></i>Total Estimated Cost</strong></td>
+                <td style="text-align:right;">
+                  <span class="budget-total-amount">PKR {{ total_budget|floatformat:0 }}</span>
+                </td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        {% if trip.travelers > 0 %}
+        <div style="background:var(--gray-light); border-radius:var(--border-radius-sm); padding:14px; margin-top:1rem; text-align:center; border:1px solid var(--gray-mid);">
+          <span style="font-size:0.85rem; color:var(--gray-text);">Per Person:</span>
+          <strong style="font-size:1.1rem; color:var(--primary); margin-left:8px;">
+            PKR {{ trip.per_person_budget|floatformat:0 }}
+          </strong>
+          <span style="font-size:0.8rem; color:var(--gray-text);"> ({{ trip.travelers }} traveler{{ trip.travelers|pluralize }})</span>
+        </div>
+        {% endif %}
+        {% else %}
+        <div style="text-align:center; padding:40px; background:var(--gray-light); border-radius:var(--border-radius); border:2px dashed var(--gray-mid);">
+          <i class="fas fa-wallet" style="font-size:2rem; color:var(--gray-mid); margin-bottom:0.8rem; display:block;"></i>
+          <p style="color:var(--gray-text); font-size:0.9rem;">No budget items yet. Click "Add Expense" to start tracking costs.</p>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

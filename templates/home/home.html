@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pakistan Travel Guide & Planner — Discover Pakistan{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO ===== -->
+<section class="hero-section">
+  <div class="hero-bg"></div>
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-content">
+        <div class="hero-badge"><i class="fas fa-star me-1"></i> Pakistan's #1 Travel Guide</div>
+        <h1 class="hero-title">
+          Discover the<br>
+          <span class="highlight">Hidden Wonders</span><br>
+          of Pakistan
+        </h1>
+        <p class="hero-subtitle">
+          From the snow-capped peaks of the Karakoram to the ancient ruins of Mohenjo-daro,
+          explore breathtaking destinations across Pakistan. Plan your perfect trip today.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{% url 'destination-list' %}" class="btn-primary-custom">
+            <i class="fas fa-compass me-2"></i>Explore Destinations
+          </a>
+          <a href="{% url 'trip-create' %}" class="btn-secondary-custom"
+             style="background:transparent; border-color:rgba(255,255,255,0.6); color:#fff;">
+            <i class="fas fa-map me-2"></i>Plan a Trip
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num">50+</span>
+            <span class="stat-label">Destinations</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Regions</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num">1K+</span>
+            <span class="stat-label">Travelers</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num">Free</span>
+            <span class="stat-label">Planning</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 mt-5 mt-lg-0 hero-image-wrap">
+        <div class="hero-image-grid">
+          <div>
+            <div class="hero-img-card mb-3">
+              <img src="{% static 'images/hunza.jpg' %}" alt="Hunza Valley" />
+            </div>
+            <div class="hero-img-card">
+              <img src="{% static 'images/lahore.jpg' %}" alt="Lahore" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="hero-img-card tall">
+              <img src="{% static 'images/skardu.jpg' %}" alt="Skardu" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED DESTINATIONS ===== -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="hero-badge" style="background:rgba(26,60,94,0.08); border-color:var(--primary); color:var(--primary); display:inline-block;">
+        <i class="fas fa-fire me-1"></i> Top Picks
+      </div>
+      <h2 class="section-title mt-3">Featured Destinations</h2>
+      <div class="divider center"></div>
+      <p class="section-subtitle">Handpicked destinations that showcase Pakistan's extraordinary diversity</p>
+    </div>
+
+    <div class="row g-4">
+      {% for dest in featured_destinations %}
+      <div class="col-lg-4 col-md-6">
+        <div class="dest-card">
+          <div class="dest-card-img">
+            {% if dest.image %}
+              <img src="{{ dest.image.url }}" alt="{{ dest.name }}" loading="lazy" />
+            {% else %}
+              <img src="{% static 'images/hero-mountains.jpg' %}" alt="{{ dest.name }}" loading="lazy" />
+            {% endif %}
+            <span class="dest-card-badge">{{ dest.region.name }}</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-region"><i class="fas fa-map-pin"></i> {{ dest.region.name }}</div>
+            <h5 class="dest-card-title">{{ dest.name }}</h5>
+            <p class="dest-card-desc">{{ dest.short_description|truncatechars:100 }}</p>
+            <div class="dest-card-footer">
+              <span class="dest-card-type"><i class="fas fa-tag"></i> {{ dest.destination_type }}</span>
+              <a href="{% url 'destination-detail' dest.pk %}" class="dest-card-link">
+                View Details <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <i class="fas fa-map-marked-alt" style="font-size:3rem; color:var(--gray-mid); margin-bottom:1rem; display:block;"></i>
+        <p style="color:var(--gray-text);">No destinations yet. Add some from the <a href="/admin/">admin panel</a>.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{% url 'destination-list' %}" class="btn-secondary-custom">
+        <i class="fas fa-th-large me-2"></i>View All Destinations
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="section-pad bg-light-custom">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Why Choose PakTravel?</h2>
+      <div class="divider center"></div>
+      <p class="section-subtitle">Everything you need to plan the perfect Pakistan adventure</p>
+    </div>
+    <div class="row g-4">
+      {% for feature in features %}
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="{{ feature.icon }}"></i></div>
+          <h4>{{ feature.title }}</h4>
+          <p>{{ feature.desc }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <h4>Curated Destinations</h4>
+          <p>Discover 50+ handpicked destinations across all four regions of Pakistan.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+          <h4>Smart Trip Planner</h4>
+          <p>Build day-by-day itineraries and organize your entire trip in one place — free.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+          <h4>Budget Calculator</h4>
+          <p>Track all your travel expenses by category and see your total budget instantly.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-map"></i></div>
+          <h4>Interactive Maps</h4>
+          <p>View exact locations on Google Maps for every destination.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-clock"></i></div>
+          <h4>Best Time to Visit</h4>
+          <p>Know the ideal season for each destination so you never miss the best experience.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+          <h4>Expert Travel Tips</h4>
+          <p>Get practical tips from experienced travelers — what to pack and what to watch out for.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-filter"></i></div>
+          <h4>Smart Filters</h4>
+          <p>Filter destinations by region and type to find exactly what you're looking for.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h4>Mobile Friendly</h4>
+          <p>Access your travel plans on any device with a fully responsive design.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="section-pad" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));">
+  <div class="container text-center text-white">
+    <h2 style="color:#fff; font-size:2rem; font-weight:800; margin-bottom:1rem;">
+      Ready to Explore Pakistan?
+    </h2>
+    <p style="color:rgba(255,255,255,0.78); max-width:500px; margin:0 auto 2rem; font-size:1rem; line-height:1.7;">
+      Start planning your dream trip today. Browse destinations, build your itinerary,
+      and calculate your budget — all for free.
+    </p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="{% url 'destination-list' %}" class="btn-primary-custom">
+        <i class="fas fa-compass me-2"></i>Explore Now
+      </a>
+      <a href="{% url 'trip-create' %}" class="btn-outline-accent">
+        <i class="fas fa-plus me-2"></i>Create a Trip
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

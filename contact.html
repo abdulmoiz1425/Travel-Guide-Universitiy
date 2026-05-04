@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Pakistan Travel Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-custom navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <div class="brand-icon"><i class="fas fa-compass"></i></div>
+        Pak<span>Travel</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html"><i class="fas fa-map-marker-alt me-1"></i>Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="trip-planner.html"><i class="fas fa-route me-1"></i>Trip Planner</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn-primary-custom" href="trip-planner.html"><i class="fas fa-paper-plane me-1"></i> Start Planning</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CONTACT HERO ===== -->
+  <div class="contact-hero">
+    <div class="container">
+      <div class="hero-badge" style="background:rgba(245,166,35,0.15); border-color:var(--accent); color:var(--accent); display:inline-block; margin-bottom:1rem;">
+        <i class="fas fa-envelope me-1"></i> Get In Touch
+      </div>
+      <h1><i class="fas fa-comments me-2"></i>Contact Us</h1>
+      <p>Have a question, suggestion, or just want to say hello? We'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT INFO CARDS ===== -->
+  <section class="section-pad-sm bg-light-custom">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+
+        <div class="col-lg-3 col-md-6">
+          <div class="contact-info-card">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h5>Email Us</h5>
+            <p>info@paktravel.guide</p>
+            <p style="margin-top:4px; font-size:0.8rem; color:var(--gray-text);">We reply within 24 hours</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="contact-info-card">
+            <div class="contact-icon" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h5>Our Location</h5>
+            <p>Lahore, Punjab</p>
+            <p style="margin-top:4px; font-size:0.8rem; color:var(--gray-text);">Pakistan</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="contact-info-card">
+            <div class="contact-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h5>Working Hours</h5>
+            <p>Mon – Fri: 9 AM – 6 PM</p>
+            <p style="margin-top:4px; font-size:0.8rem; color:var(--gray-text);">Pakistan Standard Time</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="contact-info-card">
+            <div class="contact-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h5>Support</h5>
+            <p>Travel planning help</p>
+            <p style="margin-top:4px; font-size:0.8rem; color:var(--gray-text);">Destination queries welcome</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT FORM ===== -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+
+        <!-- Form -->
+        <div class="col-lg-7">
+          <div class="planner-form-card">
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;flex-shrink:0;">
+                <i class="fas fa-paper-plane"></i>
+              </div>
+              <div>
+                <h4 style="margin:0; font-size:1.2rem; color:var(--primary);">Send a Message</h4>
+                <p style="margin:0; font-size:0.82rem; color:var(--gray-text);">Fill out the form below and we'll get back to you soon</p>
+              </div>
+            </div>
+
+            <!-- Success Message (shown after submit) -->
+            <div class="alert-success-custom hidden" id="successAlert">
+              <i class="fas fa-check-circle"></i>
+              Your message has been sent. We'll get back to you soon.
+            </div>
+
+            <form id="contactForm" novalidate>
+
+              <!-- Name + Email Row -->
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom" for="fullName">
+                      Full Name <span>*</span>
+                    </label>
+                    <input type="text" class="form-control-custom" id="fullName"
+                      placeholder="e.g. Ahmed Khan" />
+                    <div class="form-error" id="nameError">
+                      <i class="fas fa-exclamation-circle me-1"></i>Full name is required.
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom" for="email">
+                      Email Address <span>*</span>
+                    </label>
+                    <input type="email" class="form-control-custom" id="email"
+                      placeholder="e.g. ahmed@example.com" />
+                    <div class="form-error" id="emailError">
+                      <i class="fas fa-exclamation-circle me-1"></i>Please enter a valid email address.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subject -->
+              <div class="form-group-custom">
+                <label class="form-label-custom" for="subject">
+                  Subject <span>*</span>
+                </label>
+                <input type="text" class="form-control-custom" id="subject"
+                  placeholder="e.g. Question about Hunza Valley trip" />
+                <div class="form-error" id="subjectError">
+                  <i class="fas fa-exclamation-circle me-1"></i>Subject is required.
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group-custom">
+                <label class="form-label-custom" for="message">
+                  Message <span>*</span>
+                </label>
+                <textarea class="form-control-custom" id="message" rows="6"
+                  placeholder="Write your message here..."
+                  style="resize:vertical; min-height:140px;"></textarea>
+                <div class="form-error" id="messageError">
+                  <i class="fas fa-exclamation-circle me-1"></i>Message cannot be empty.
+                </div>
+                <div class="form-hint" id="charCount" style="text-align:right;">0 / 1000 characters</div>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn-primary-custom w-100" style="text-align:center; padding:14px;">
+                <i class="fas fa-paper-plane me-2"></i>Send Message
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- FAQ Sidebar -->
+        <div class="col-lg-4 col-md-8">
+
+          <div class="info-card mb-4">
+            <div class="info-card-title">
+              <i class="fas fa-question-circle"></i> Frequently Asked Questions
+            </div>
+
+            <div class="accordion accordion-flush" id="faqAccordion">
+
+              <div style="border-bottom:1px solid var(--gray-mid); padding:12px 0;">
+                <button class="d-flex align-items-center justify-content-between w-100 bg-transparent border-0 text-start"
+                  style="font-size:0.88rem; font-weight:600; color:var(--primary); cursor:pointer;"
+                  data-bs-toggle="collapse" data-bs-target="#faq1">
+                  Is trip planning completely free?
+                  <i class="fas fa-chevron-down" style="font-size:0.75rem; color:var(--gray-text);"></i>
+                </button>
+                <div id="faq1" class="collapse show">
+                  <p style="font-size:0.83rem; color:var(--gray-text); padding:10px 0 0; margin:0; line-height:1.6;">
+                    Yes! All features including destination browsing, trip planning, itinerary building, and budget tracking are completely free to use.
+                  </p>
+                </div>
+              </div>
+
+              <div style="border-bottom:1px solid var(--gray-mid); padding:12px 0;">
+                <button class="d-flex align-items-center justify-content-between w-100 bg-transparent border-0 text-start"
+                  style="font-size:0.88rem; font-weight:600; color:var(--primary); cursor:pointer;"
+                  data-bs-toggle="collapse" data-bs-target="#faq2">
+                  Can I suggest a new destination?
+                  <i class="fas fa-chevron-down" style="font-size:0.75rem; color:var(--gray-text);"></i>
+                </button>
+                <div id="faq2" class="collapse">
+                  <p style="font-size:0.83rem; color:var(--gray-text); padding:10px 0 0; margin:0; line-height:1.6;">
+                    Absolutely! Use the contact form and select "Destination Suggestion" as the subject. We review all suggestions and add worthy ones to our database.
+                  </p>
+                </div>
+              </div>
+
+              <div style="border-bottom:1px solid var(--gray-mid); padding:12px 0;">
+                <button class="d-flex align-items-center justify-content-between w-100 bg-transparent border-0 text-start"
+                  style="font-size:0.88rem; font-weight:600; color:var(--primary); cursor:pointer;"
+                  data-bs-toggle="collapse" data-bs-target="#faq3">
+                  Do you help with hotel bookings?
+                  <i class="fas fa-chevron-down" style="font-size:0.75rem; color:var(--gray-text);"></i>
+                </button>
+                <div id="faq3" class="collapse">
+                  <p style="font-size:0.83rem; color:var(--gray-text); padding:10px 0 0; margin:0; line-height:1.6;">
+                    Hotel booking is on our roadmap! Currently we provide travel info and planning tools. For bookings, we recommend Booking.com or direct hotel contact.
+                  </p>
+                </div>
+              </div>
+
+              <div style="padding:12px 0;">
+                <button class="d-flex align-items-center justify-content-between w-100 bg-transparent border-0 text-start"
+                  style="font-size:0.88rem; font-weight:600; color:var(--primary); cursor:pointer;"
+                  data-bs-toggle="collapse" data-bs-target="#faq4">
+                  Are the destination details accurate?
+                  <i class="fas fa-chevron-down" style="font-size:0.75rem; color:var(--gray-text);"></i>
+                </button>
+                <div id="faq4" class="collapse">
+                  <p style="font-size:0.83rem; color:var(--gray-text); padding:10px 0 0; margin:0; line-height:1.6;">
+                    We do our best to keep information accurate and up-to-date. However, always verify opening hours and entry fees locally before visiting.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Social / Quick Contact -->
+          <div class="info-card">
+            <div class="info-card-title">
+              <i class="fas fa-share-alt"></i> Stay Connected
+            </div>
+            <p style="font-size:0.85rem; color:var(--gray-text); margin-bottom:1rem;">
+              Follow us for travel tips, destination updates, and trip inspiration.
+            </p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="#" style="width:40px;height:40px;background:#1877f2;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.95rem;transition:var(--transition);" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" style="width:40px;height:40px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.95rem;" title="Instagram">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" style="width:40px;height:40px;background:#1da1f2;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.95rem;" title="Twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" style="width:40px;height:40px;background:#ff0000;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.95rem;" title="YouTube">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="brand-icon"><i class="fas fa-compass"></i></div>
+            Pak<span>Travel</span>
+          </div>
+          <p class="footer-desc">Your ultimate guide to exploring Pakistan's extraordinary destinations.</p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="trip-planner.html">Trip Planner</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Explore Regions</h6>
+          <ul class="footer-links">
+            <li><a href="#">Northern Areas</a></li>
+            <li><a href="#">Punjab</a></li>
+            <li><a href="#">Sindh</a></li>
+            <li><a href="#">Balochistan</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Contact Us</h6>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@paktravel.guide</span></div>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Lahore, Pakistan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 PakTravel Guide. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/main.js"></script>
+</body>
+</html>

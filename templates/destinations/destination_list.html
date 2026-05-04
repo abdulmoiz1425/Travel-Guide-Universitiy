@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}All Destinations — Pakistan Travel Guide{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-map-marked-alt me-2"></i>All Destinations</h1>
+    <p>Explore Pakistan's most breathtaking places — from mountains to monuments</p>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Search & Filter -->
+    <form method="GET" action="{% url 'destination-list' %}">
+      <div class="search-filter-bar">
+        <div class="row g-3 align-items-end">
+          <div class="col-lg-5 col-md-12">
+            <label class="form-label-custom">Search Destinations</label>
+            <div class="search-input-wrap">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" name="q" class="form-control-custom"
+                     placeholder="Search by name, city, or keyword..."
+                     value="{{ query }}" />
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label-custom">Filter by Region</label>
+            <select name="region" class="form-select-custom">
+              <option value="">All Regions</option>
+              {% for region in regions %}
+              <option value="{{ region.pk }}" {% if region_id == region.pk|stringformat:"s" %}selected{% endif %}>
+                {{ region.name }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label-custom">Filter by Type</label>
+            <select name="type" class="form-select-custom">
+              <option value="">All Types</option>
+              {% for t in types %}
+              <option value="{{ t.pk }}" {% if type_id == t.pk|stringformat:"s" %}selected{% endif %}>
+                {{ t.name }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-lg-1 col-md-12 d-flex gap-2">
+            <button type="submit" class="btn-primary-custom" style="padding:10px 16px; flex:1;">
+              <i class="fas fa-search"></i>
+            </button>
+            <a href="{% url 'destination-list' %}" class="btn-secondary-custom" style="padding:10px 14px;">
+              <i class="fas fa-times"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <p class="results-count">Showing <span>{{ count }}</span> destination{{ count|pluralize }}</p>
+
+    <div class="row g-4">
+      {% for dest in destinations %}
+      <div class="col-lg-4 col-md-6">
+        <div class="dest-card">
+          <div class="dest-card-img">
+            {% if dest.image %}
+              <img src="{{ dest.image.url }}" alt="{{ dest.name }}" loading="lazy" />
+            {% else %}
+              <img src="{% static 'images/hero-mountains.jpg' %}"
+                   alt="{{ dest.name }}" loading="lazy" />
+            {% endif %}
+            <span class="dest-card-badge">{{ dest.destination_type }}</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-region"><i class="fas fa-map-pin"></i> {{ dest.region.name }}</div>
+            <h5 class="dest-card-title">{{ dest.name }}</h5>
+            <p class="dest-card-desc">{{ dest.short_description|truncatechars:100 }}</p>
+            <div class="dest-card-footer">
+              <span class="dest-card-type"><i class="fas fa-tag"></i> {{ dest.destination_type }}</span>
+              <a href="{% url 'destination-detail' dest.pk %}" class="dest-card-link">
+                View Details <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="no-results">
+          <i class="fas fa-search-minus"></i>
+          <h5 style="color:var(--primary); margin-bottom:0.5rem;">No destinations found</h5>
+          <p>Try adjusting your search or filters.</p>
+          <a href="{% url 'destination-list' %}" class="btn-secondary-custom mt-2">
+            <i class="fas fa-times me-1"></i> Clear Filters
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

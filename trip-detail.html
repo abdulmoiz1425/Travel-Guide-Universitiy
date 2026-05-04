@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northern Pakistan Adventure — Trip Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-custom navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <div class="brand-icon"><i class="fas fa-compass"></i></div>
+        Pak<span>Travel</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html"><i class="fas fa-map-marker-alt me-1"></i>Destinations</a></li>
+          <li class="nav-item"><a class="nav-link active" href="trip-list.html"><i class="fas fa-route me-1"></i>Trip Planner</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn-primary-custom" href="trip-planner.html"><i class="fas fa-plus me-1"></i> New Trip</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== BREADCRUMB ===== -->
+  <div style="background:var(--gray-light); border-bottom:1px solid var(--gray-mid);">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="trip-list.html">My Trips</a></li>
+          <li class="breadcrumb-item active">Northern Pakistan Adventure</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <section class="section-pad">
+    <div class="container">
+
+      <!-- Trip Summary Panel -->
+      <div class="summary-panel">
+        <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-3">
+          <div>
+            <h3><i class="fas fa-mountain me-2"></i>Northern Pakistan Adventure</h3>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.85rem; color:rgba(255,255,255,0.8); margin-top:6px;">
+              <span><i class="fas fa-map-marker-alt me-1" style="color:var(--accent);"></i>Hunza Valley, Fairy Meadows, Skardu</span>
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="trip-list.html" class="btn-outline-accent" style="font-size:0.82rem; padding:8px 16px;">
+              <i class="fas fa-arrow-left me-1"></i>Back to Trips
+            </a>
+            <button class="btn-danger-custom" onclick="confirmDelete()"
+              style="font-size:0.82rem; padding:8px 16px;">
+              <i class="fas fa-trash me-1"></i>Delete Trip
+            </button>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="s-value">Jun 15</span>
+            <span class="s-label">Start Date</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-value">Jun 22</span>
+            <span class="s-label">End Date</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-value">7</span>
+            <span class="s-label">Days</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-value">4</span>
+            <span class="s-label">Travelers</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-value">3</span>
+            <span class="s-label">Destinations</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-value" id="totalBudgetSummary">PKR 45,000</span>
+            <span class="s-label">Total Budget</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Left: Itinerary -->
+        <div class="col-lg-7">
+
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h4 style="color:var(--primary); margin:0;">
+              <i class="fas fa-calendar-alt me-2" style="color:var(--accent);"></i>Itinerary
+            </h4>
+            <button class="btn-primary-custom" style="font-size:0.82rem; padding:8px 16px;" onclick="toggleAddItemForm()">
+              <i class="fas fa-plus me-1"></i>Add Activity
+            </button>
+          </div>
+
+          <!-- Add Activity Form -->
+          <div class="add-item-form hidden" id="addItemForm">
+            <h6 style="color:var(--primary); margin-bottom:1rem; font-size:0.92rem;">
+              <i class="fas fa-plus-circle me-2" style="color:var(--accent);"></i>Add New Activity
+            </h6>
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label class="form-label-custom">Day <span style="color:var(--danger);">*</span></label>
+                <select class="form-select-custom" id="newItemDay">
+                  <option value="1">Day 1</option>
+                  <option value="2">Day 2</option>
+                  <option value="3">Day 3</option>
+                  <option value="4">Day 4</option>
+                  <option value="5">Day 5</option>
+                  <option value="6">Day 6</option>
+                  <option value="7">Day 7</option>
+                </select>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label-custom">Activity <span style="color:var(--danger);">*</span></label>
+                <input type="text" class="form-control-custom" id="newItemActivity"
+                  placeholder="e.g. Visit Baltit Fort" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label-custom">Destination</label>
+                <select class="form-select-custom" id="newItemDest">
+                  <option value="">Select...</option>
+                  <option>Hunza Valley</option>
+                  <option>Fairy Meadows</option>
+                  <option>Skardu</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label-custom">Time (optional)</label>
+                <input type="time" class="form-control-custom" id="newItemTime" />
+              </div>
+              <div class="col-md-8">
+                <label class="form-label-custom">Notes (optional)</label>
+                <input type="text" class="form-control-custom" id="newItemNotes"
+                  placeholder="Any additional notes..." />
+              </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+              <button class="btn-primary-custom" style="font-size:0.85rem; padding:9px 20px;" onclick="addItineraryItem()">
+                <i class="fas fa-check me-1"></i>Add Activity
+              </button>
+              <button class="btn-secondary-custom" style="font-size:0.85rem; padding:9px 20px;" onclick="toggleAddItemForm()">
+                <i class="fas fa-times me-1"></i>Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Day 1 -->
+          <div class="itinerary-day">
+            <div class="itinerary-day-header">
+              <span class="day-number-badge">1</span>
+              Day 1 — Monday, June 15 &nbsp;·&nbsp; Islamabad → Gilgit (Flight)
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">08:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Depart from Islamabad International Airport</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Islamabad &nbsp;·&nbsp; PIA Flight to Gilgit</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">10:30</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Arrive Gilgit Airport, transfer to Karimabad</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Gilgit &nbsp;·&nbsp; ~2 hr drive via KKH</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">14:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Check-in to hotel & rest / acclimatize</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Hunza Valley &nbsp;·&nbsp; Recommended: Old Hunza Inn</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">18:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Evening walk to Karimabad bazaar, local dinner</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Hunza Valley &nbsp;·&nbsp; Try Chapshuro & Diram Phitti</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Day 2 -->
+          <div class="itinerary-day">
+            <div class="itinerary-day-header">
+              <span class="day-number-badge">2</span>
+              Day 2 — Tuesday, June 16 &nbsp;·&nbsp; Hunza Sightseeing
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">05:30</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Sunrise at Eagle's Nest viewpoint</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Hunza Valley &nbsp;·&nbsp; Best sunrise spot — arrive early</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">09:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Visit Baltit Fort & museum tour</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Hunza Valley &nbsp;·&nbsp; Entry: PKR 500/person</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">13:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Drive to Attabad Lake, boat ride</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Hunza Valley &nbsp;·&nbsp; 30 min drive from Karimabad</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Day 3 -->
+          <div class="itinerary-day">
+            <div class="itinerary-day-header">
+              <span class="day-number-badge">3</span>
+              Day 3 — Wednesday, June 17 &nbsp;·&nbsp; Drive to Fairy Meadows
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">07:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Drive Hunza → Raikot Bridge (Fairy Meadows base)</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Fairy Meadows &nbsp;·&nbsp; ~3 hrs drive</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">10:30</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Jeep ride up to Tato village, trek to Fairy Meadows</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Fairy Meadows &nbsp;·&nbsp; ~3 hr moderate trek</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">19:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Stargazing at Fairy Meadows campsite</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Fairy Meadows &nbsp;·&nbsp; One of the best night sky spots in Pakistan</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remaining days condensed -->
+          <div class="itinerary-day">
+            <div class="itinerary-day-header">
+              <span class="day-number-badge">4</span>
+              Day 4 — Thursday, June 18 &nbsp;·&nbsp; Beyal Camp Trek
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">06:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Trek from Fairy Meadows to Beyal Camp (Base Camp view)</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Fairy Meadows &nbsp;·&nbsp; Nanga Parbat views — challenging trek</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="itinerary-day">
+            <div class="itinerary-day-header">
+              <span class="day-number-badge">5</span>
+              Day 5–6 — Skardu & Shangrila Lake
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">08:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Drive to Skardu, visit Shangrila Resort & Satpara Lake</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Skardu &nbsp;·&nbsp; ~4 hrs drive via Indus Valley</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">14:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Explore Shigar Fort (Serena Hotel), local market</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Skardu &nbsp;·&nbsp; Historical Mughal fort, beautifully restored</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="itinerary-day">
+            <div class="itinerary-day-header">
+              <span class="day-number-badge">7</span>
+              Day 7 — Sunday, June 22 &nbsp;·&nbsp; Return to Islamabad
+            </div>
+            <div class="itinerary-item">
+              <div class="itinerary-item-time">09:00</div>
+              <div class="itinerary-item-info">
+                <div class="activity">Morning flight Skardu → Islamabad</div>
+                <div class="dest-note"><i class="fas fa-map-pin me-1"></i>Skardu Airport &nbsp;·&nbsp; Weather-dependent — have backup bus plan</div>
+              </div>
+              <button class="btn-danger-custom" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteItem(this)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Budget -->
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h4 style="color:var(--primary); margin:0;">
+              <i class="fas fa-wallet me-2" style="color:var(--accent);"></i>Budget Tracker
+            </h4>
+            <button class="btn-primary-custom" style="font-size:0.82rem; padding:8px 16px;" onclick="toggleAddBudgetForm()">
+              <i class="fas fa-plus me-1"></i>Add Expense
+            </button>
+          </div>
+
+          <!-- Add Budget Form -->
+          <div class="add-item-form hidden" id="addBudgetForm">
+            <h6 style="color:var(--primary); margin-bottom:1rem; font-size:0.92rem;">
+              <i class="fas fa-plus-circle me-2" style="color:var(--accent);"></i>Add Budget Item
+            </h6>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label-custom">Category <span style="color:var(--danger);">*</span></label>
+                <select class="form-select-custom" id="newBudgetCat">
+                  <option value="">Select category...</option>
+                  <option value="transport">Transport</option>
+                  <option value="hotel">Hotel</option>
+                  <option value="food">Food</option>
+                  <option value="activity">Activities</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">Description <span style="color:var(--danger);">*</span></label>
+                <input type="text" class="form-control-custom" id="newBudgetDesc"
+                  placeholder="e.g. Islamabad to Gilgit flight" />
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">Estimated Cost (PKR) <span style="color:var(--danger);">*</span></label>
+                <input type="number" class="form-control-custom" id="newBudgetCost"
+                  placeholder="e.g. 12000" min="0" />
+              </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+              <button class="btn-primary-custom" style="font-size:0.85rem; padding:9px 20px;" onclick="addBudgetItem()">
+                <i class="fas fa-check me-1"></i>Add Item
+              </button>
+              <button class="btn-secondary-custom" style="font-size:0.85rem; padding:9px 20px;" onclick="toggleAddBudgetForm()">
+                <i class="fas fa-times me-1"></i>Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Budget Table -->
+          <div style="overflow-x:auto; border-radius:var(--border-radius); box-shadow:var(--shadow-sm); border:1px solid var(--gray-mid);">
+            <table class="budget-table" id="budgetTable">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th style="text-align:right;">Cost (PKR)</th>
+                  <th style="text-align:center;">Del</th>
+                </tr>
+              </thead>
+              <tbody id="budgetTableBody">
+                <tr>
+                  <td><span class="budget-category-badge cat-transport"><i class="fas fa-plane me-1"></i>Transport</span></td>
+                  <td>ISB → Gilgit → ISB flights (4 pax)</td>
+                  <td style="text-align:right; font-weight:600;">18,000</td>
+                  <td style="text-align:center;"><button class="btn-danger-custom" style="padding:4px 9px; font-size:0.75rem;" onclick="deleteBudgetItem(this)"><i class="fas fa-times"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="budget-category-badge cat-hotel"><i class="fas fa-bed me-1"></i>Hotel</span></td>
+                  <td>Hotel stays (6 nights × 4 pax)</td>
+                  <td style="text-align:right; font-weight:600;">12,000</td>
+                  <td style="text-align:center;"><button class="btn-danger-custom" style="padding:4px 9px; font-size:0.75rem;" onclick="deleteBudgetItem(this)"><i class="fas fa-times"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="budget-category-badge cat-food"><i class="fas fa-utensils me-1"></i>Food</span></td>
+                  <td>Meals for 7 days × 4 pax</td>
+                  <td style="text-align:right; font-weight:600;">8,400</td>
+                  <td style="text-align:center;"><button class="btn-danger-custom" style="padding:4px 9px; font-size:0.75rem;" onclick="deleteBudgetItem(this)"><i class="fas fa-times"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="budget-category-badge cat-transport"><i class="fas fa-car me-1"></i>Transport</span></td>
+                  <td>Jeep hire — Fairy Meadows (round trip)</td>
+                  <td style="text-align:right; font-weight:600;">3,600</td>
+                  <td style="text-align:center;"><button class="btn-danger-custom" style="padding:4px 9px; font-size:0.75rem;" onclick="deleteBudgetItem(this)"><i class="fas fa-times"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="budget-category-badge cat-activity"><i class="fas fa-ticket-alt me-1"></i>Activities</span></td>
+                  <td>Entry tickets (Baltit Fort, boat rides)</td>
+                  <td style="text-align:right; font-weight:600;">2,000</td>
+                  <td style="text-align:center;"><button class="btn-danger-custom" style="padding:4px 9px; font-size:0.75rem;" onclick="deleteBudgetItem(this)"><i class="fas fa-times"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="budget-category-badge cat-shopping"><i class="fas fa-shopping-bag me-1"></i>Shopping</span></td>
+                  <td>Souvenirs & local crafts</td>
+                  <td style="text-align:right; font-weight:600;">1,000</td>
+                  <td style="text-align:center;"><button class="btn-danger-custom" style="padding:4px 9px; font-size:0.75rem;" onclick="deleteBudgetItem(this)"><i class="fas fa-times"></i></button></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="budget-total-row">
+                  <td colspan="2"><strong><i class="fas fa-calculator me-2"></i>Total Estimated Cost</strong></td>
+                  <td style="text-align:right;"><span class="budget-total-amount" id="totalBudget">PKR 45,000</span></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Per Person -->
+          <div style="background:var(--gray-light); border-radius:var(--border-radius-sm); padding:14px; margin-top:1rem; text-align:center; border:1px solid var(--gray-mid);">
+            <span style="font-size:0.85rem; color:var(--gray-text);">Per Person Estimate:</span>
+            <strong style="font-size:1.1rem; color:var(--primary); margin-left:8px;" id="perPersonBudget">PKR 11,250</strong>
+            <span style="font-size:0.8rem; color:var(--gray-text);"> (4 travelers)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:var(--border-radius); border:none;">
+        <div class="modal-header" style="background:var(--danger); color:#fff; border:none;">
+          <h5 class="modal-title"><i class="fas fa-exclamation-triangle me-2"></i>Delete Trip</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" style="padding:24px;">
+          <p>Are you sure you want to delete <strong>"Northern Pakistan Adventure"</strong>?</p>
+          <p style="font-size:0.85rem; color:var(--gray-text);">This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer" style="border:none; padding:0 24px 24px;">
+          <button class="btn-secondary-custom" data-bs-dismiss="modal">Cancel</button>
+          <a href="trip-list.html" class="btn-danger-custom">
+            <i class="fas fa-trash me-1"></i>Delete Trip
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="brand-icon"><i class="fas fa-compass"></i></div>
+            Pak<span>Travel</span>
+          </div>
+          <p class="footer-desc">Your ultimate guide to exploring Pakistan's extraordinary destinations.</p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="trip-planner.html">Trip Planner</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Explore Regions</h6>
+          <ul class="footer-links">
+            <li><a href="#">Northern Areas</a></li>
+            <li><a href="#">Punjab</a></li>
+            <li><a href="#">Sindh</a></li>
+            <li><a href="#">Balochistan</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Contact Us</h6>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@paktravel.guide</span></div>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Lahore, Pakistan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 PakTravel Guide. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/main.js"></script>
+</body>
+</html>

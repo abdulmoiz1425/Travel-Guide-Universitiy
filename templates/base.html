@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Pakistan Travel Guide & Planner{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-custom navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'home' %}">
+        <div class="brand-icon"><i class="fas fa-compass"></i></div>
+        Pak<span>Travel</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+               href="{% url 'home' %}">
+              <i class="fas fa-home me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if 'destination' in request.resolver_match.url_name %}active{% endif %}"
+               href="{% url 'destination-list' %}">
+              <i class="fas fa-map-marker-alt me-1"></i>Destinations
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if 'trip' in request.resolver_match.url_name %}active{% endif %}"
+               href="{% url 'trip-create' %}">
+              <i class="fas fa-route me-1"></i>Trip Planner
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+               href="{% url 'contact' %}">
+              <i class="fas fa-envelope me-1"></i>Contact
+            </a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn-primary-custom" href="{% url 'trip-create' %}">
+              <i class="fas fa-paper-plane me-1"></i> Start Planning
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Django messages -->
+  {% if messages %}
+  <div style="position:fixed; top:80px; right:20px; z-index:9999; max-width:360px;">
+    {% for msg in messages %}
+    <div class="alert alert-{{ msg.tags }} alert-dismissible fade show shadow"
+         style="border-radius:10px; font-size:0.88rem; font-family:'Poppins',sans-serif;" role="alert">
+      {% if msg.tags == 'success' %}<i class="fas fa-check-circle me-2 text-success"></i>
+      {% elif msg.tags == 'error' %}<i class="fas fa-exclamation-circle me-2 text-danger"></i>
+      {% else %}<i class="fas fa-info-circle me-2"></i>{% endif %}
+      {{ msg }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Page Content -->
+  {% block content %}{% endblock %}
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="brand-icon"><i class="fas fa-compass"></i></div>
+            Pak<span>Travel</span>
+          </div>
+          <p class="footer-desc">
+            Your ultimate guide to exploring Pakistan. Discover breathtaking destinations,
+            plan your itinerary, and create unforgettable memories across the Land of the Pure.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'destination-list' %}">Destinations</a></li>
+            <li><a href="{% url 'trip-create' %}">Trip Planner</a></li>
+            <li><a href="{% url 'trip-list' %}">My Trips</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Explore Regions</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'destination-list' %}">Northern Areas</a></li>
+            <li><a href="{% url 'destination-list' %}">Punjab</a></li>
+            <li><a href="{% url 'destination-list' %}">Sindh</a></li>
+            <li><a href="{% url 'destination-list' %}">Balochistan</a></li>
+            <li><a href="{% url 'destination-list' %}">Khyber Pakhtunkhwa</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Contact Us</h6>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@paktravel.guide</span></div>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Lahore, Punjab, Pakistan</span></div>
+          <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Mon – Fri: 9 AM – 6 PM PKT</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 PakTravel Guide. All rights reserved. &nbsp;|&nbsp; Built with ❤️ for Pakistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ destination.name }} — Pakistan Travel Guide{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<div class="detail-hero">
+  {% if destination.image %}
+    <img src="{{ destination.image.url }}" alt="{{ destination.name }}" />
+  {% else %}
+    <img src="{% static 'images/hero-mountains.jpg' %}" alt="{{ destination.name }}" />
+  {% endif %}
+  <div class="detail-hero-overlay"></div>
+  <div class="detail-hero-content">
+    <div class="container">
+      <div class="detail-meta-badges mb-3">
+        <span class="meta-badge"><i class="fas fa-map-pin me-1"></i> {{ destination.region.name }}</span>
+        <span class="meta-badge accent"><i class="fas fa-tag me-1"></i> {{ destination.destination_type }}</span>
+        {% if destination.is_featured %}<span class="meta-badge"><i class="fas fa-star me-1"></i> Featured</span>{% endif %}
+      </div>
+      <h1>{{ destination.name }}</h1>
+      <p style="color:rgba(255,255,255,0.82); font-size:1rem; max-width:600px; margin-top:0.5rem;">
+        {{ destination.short_description }}
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Breadcrumb -->
+<div style="background:var(--gray-light); border-bottom:1px solid var(--gray-mid);">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-custom">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'destination-list' %}">Destinations</a></li>
+        <li class="breadcrumb-item active">{{ destination.name }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Left: Main Info -->
+      <div class="col-lg-8">
+
+        <!-- About -->
+        <div class="info-card">
+          <div class="info-card-title"><i class="fas fa-info-circle"></i> About {{ destination.name }}</div>
+          {% for para in destination.full_description.splitlines %}
+            {% if para.strip %}<p style="font-size:0.93rem; color:var(--dark-text); line-height:1.8; margin-bottom:1rem;">{{ para }}</p>{% endif %}
+          {% endfor %}
+        </div>
+
+        <!-- Highlights -->
+        <div class="info-card">
+          <div class="info-card-title"><i class="fas fa-star"></i> Highlights</div>
+          <ul class="highlights-list">
+            {% for h in destination.get_highlights_list %}
+            <li>{{ h }}</li>
+            {% empty %}
+            <li>No highlights added yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Best Time to Visit -->
+        <div class="info-card">
+          <div class="info-card-title"><i class="fas fa-calendar-alt"></i> Best Time to Visit</div>
+          <p style="font-size:0.93rem; color:var(--dark-text); line-height:1.7;">
+            {{ destination.best_time_to_visit }}
+          </p>
+        </div>
+
+        <!-- Travel Tips -->
+        <div class="info-card">
+          <div class="info-card-title"><i class="fas fa-lightbulb"></i> Travel Tips</div>
+          <div class="row g-2">
+            {% for tip in destination.get_travel_tips_list %}
+            <div class="col-md-6">
+              <div style="display:flex; gap:10px; padding:10px; background:var(--gray-light); border-radius:8px; font-size:0.87rem;">
+                <i class="fas fa-check-circle" style="color:var(--accent); margin-top:3px; flex-shrink:0;"></i>
+                <span>{{ tip }}</span>
+              </div>
+            </div>
+            {% empty %}
+            <div class="col-12"><p style="color:var(--gray-text); font-size:0.9rem;">No tips added yet.</p></div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Google Map -->
+        <div class="info-card">
+          <div class="info-card-title"><i class="fas fa-map-marked-alt"></i> Location Map</div>
+          <div class="map-container" id="map"
+               data-lat="{{ destination.latitude }}"
+               data-lng="{{ destination.longitude }}"
+               data-label="{{ destination.name }}">
+            <div class="map-placeholder">
+              <i class="fas fa-map-marker-alt"></i>
+              <p style="font-size:0.9rem; font-weight:600; color:var(--primary);">{{ destination.name }}</p>
+              <p style="font-size:0.8rem;">{{ destination.latitude }}° N, {{ destination.longitude }}° E</p>
+              <a href="https://maps.google.com/?q={{ destination.latitude }},{{ destination.longitude }}"
+                 target="_blank" class="btn-secondary-custom mt-3" style="font-size:0.82rem; padding:8px 20px;">
+                <i class="fas fa-external-link-alt me-1"></i> Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Sidebar -->
+      <div class="col-lg-4">
+
+        <!-- Quick Info -->
+        <div class="info-card">
+          <div class="info-card-title"><i class="fas fa-clipboard-list"></i> Quick Info</div>
+          <table style="width:100%; font-size:0.87rem;">
+            <tr>
+              <td style="padding:9px 0; color:var(--gray-text); font-weight:500; border-bottom:1px solid var(--gray-mid); width:45%;">
+                <i class="fas fa-map-pin me-2" style="color:var(--accent);"></i>Region
+              </td>
+              <td style="padding:9px 0; font-weight:600; border-bottom:1px solid var(--gray-mid);">{{ destination.region.name }}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 0; color:var(--gray-text); font-weight:500; border-bottom:1px solid var(--gray-mid);">
+                <i class="fas fa-tag me-2" style="color:var(--accent);"></i>Type
+              </td>
+              <td style="padding:9px 0; font-weight:600; border-bottom:1px solid var(--gray-mid);">{{ destination.destination_type }}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 0; color:var(--gray-text); font-weight:500; border-bottom:1px solid var(--gray-mid);">
+                <i class="fas fa-calendar me-2" style="color:var(--accent);"></i>Best Season
+              </td>
+              <td style="padding:9px 0; font-weight:600; border-bottom:1px solid var(--gray-mid);">{{ destination.best_time_to_visit|truncatechars:30 }}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 0; color:var(--gray-text); font-weight:500;">
+                <i class="fas fa-map-marker me-2" style="color:var(--accent);"></i>Coordinates
+              </td>
+              <td style="padding:9px 0; font-weight:600;">{{ destination.latitude }}, {{ destination.longitude }}</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Plan Trip CTA -->
+        <div style="background:linear-gradient(135deg,var(--primary),var(--primary-light)); border-radius:var(--border-radius); padding:28px; text-align:center; color:#fff; margin-bottom:1.5rem;">
+          <i class="fas fa-route" style="font-size:2.2rem; color:var(--accent); margin-bottom:1rem; display:block;"></i>
+          <h5 style="color:#fff; margin-bottom:0.6rem;">Plan a Trip Here</h5>
+          <p style="color:rgba(255,255,255,0.78); font-size:0.85rem; margin-bottom:1.4rem; line-height:1.6;">
+            Add {{ destination.name }} to your itinerary and start planning.
+          </p>
+          <a href="{% url 'trip-create' %}" class="btn-primary-custom" style="display:block; text-align:center;">
+            <i class="fas fa-plus me-2"></i>Start Planning
+          </a>
+        </div>
+
+        <!-- Nearby Destinations -->
+        {% if nearby %}
+        <div class="info-card">
+          <div class="info-card-title"><i class="fas fa-compass"></i> Nearby Destinations</div>
+          <div class="d-flex flex-column gap-3">
+            {% for n in nearby %}
+            <a href="{% url 'destination-detail' n.pk %}" style="text-decoration:none;">
+              <div class="nearby-card">
+                <div class="nearby-card-img">
+                  {% if n.image %}
+                    <img src="{{ n.image.url }}" alt="{{ n.name }}" />
+                  {% else %}
+                    <img src="{% static 'images/hero-mountains.jpg' %}" alt="{{ n.name }}" />
+                  {% endif %}
+                </div>
+                <div class="nearby-card-body">
+                  <h6>{{ n.name }}</h6>
+                  <div class="region">{{ n.region.name }}</div>
+                  <div class="type">{{ n.destination_type }}</div>
+                </div>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+{% if GOOGLE_MAPS_API_KEY %}
+<script>
+function initMap() {
+  const mapEl = document.getElementById('map');
+  if (!mapEl || typeof google === 'undefined') return;
+  const lat = parseFloat(mapEl.dataset.lat);
+  const lng = parseFloat(mapEl.dataset.lng);
+  const label = mapEl.dataset.label;
+  const map = new google.maps.Map(mapEl, { zoom: 10, center: {lat, lng}, mapTypeId: 'terrain' });
+  new google.maps.Marker({ position: {lat, lng}, map, title: label });
+}
+</script>
+<script async defer
+  src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_MAPS_API_KEY }}&callback=initMap">
+</script>
+{% endif %}
+{% endblock %}

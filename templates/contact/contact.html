@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us — Pakistan Travel Guide{% endblock %}
+
+{% block content %}
+
+<div class="contact-hero">
+  <div class="container">
+    <div class="hero-badge" style="background:rgba(245,166,35,0.15); border-color:var(--accent); color:var(--accent); display:inline-block; margin-bottom:1rem;">
+      <i class="fas fa-envelope me-1"></i> Get In Touch
+    </div>
+    <h1><i class="fas fa-comments me-2"></i>Contact Us</h1>
+    <p>Have a question, suggestion, or just want to say hello? We'd love to hear from you.</p>
+  </div>
+</div>
+
+<!-- Contact Info Cards -->
+<section class="section-pad-sm bg-light-custom">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-md-6">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <h5>Email Us</h5>
+          <p>info@paktravel.guide</p>
+          <p style="margin-top:4px; font-size:0.8rem; color:var(--gray-text);">We reply within 24 hours</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="contact-info-card">
+          <div class="contact-icon" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h5>Our Location</h5>
+          <p>Lahore, Punjab</p>
+          <p style="margin-top:4px; font-size:0.8rem; color:var(--gray-text);">Pakistan</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="contact-info-card">
+          <div class="contact-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h5>Working Hours</h5>
+          <p>Mon – Fri: 9 AM – 6 PM</p>
+          <p style="margin-top:4px; font-size:0.8rem; color:var(--gray-text);">Pakistan Standard Time</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-lg-7">
+        <div class="planner-form-card">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;flex-shrink:0;">
+              <i class="fas fa-paper-plane"></i>
+            </div>
+            <div>
+              <h4 style="margin:0; font-size:1.2rem; color:var(--primary);">Send a Message</h4>
+              <p style="margin:0; font-size:0.82rem; color:var(--gray-text);">We'll get back to you soon</p>
+            </div>
+          </div>
+
+          {% if success %}
+          <div class="alert-success-custom">
+            <i class="fas fa-check-circle"></i>
+            Your message has been sent. We'll get back to you soon.
+          </div>
+          {% endif %}
+
+          <form method="POST" novalidate>
+            {% csrf_token %}
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Full Name <span style="color:var(--danger);">*</span></label>
+                  {{ form.name }}
+                  {% if form.name.errors %}
+                  <div class="form-error show"><i class="fas fa-exclamation-circle me-1"></i>{{ form.name.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Email Address <span style="color:var(--danger);">*</span></label>
+                  {{ form.email }}
+                  {% if form.email.errors %}
+                  <div class="form-error show"><i class="fas fa-exclamation-circle me-1"></i>{{ form.email.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group-custom">
+              <label class="form-label-custom">Subject <span style="color:var(--danger);">*</span></label>
+              {{ form.subject }}
+              {% if form.subject.errors %}
+              <div class="form-error show"><i class="fas fa-exclamation-circle me-1"></i>{{ form.subject.errors.0 }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-group-custom">
+              <label class="form-label-custom">Message <span style="color:var(--danger);">*</span></label>
+              {{ form.message }}
+              {% if form.message.errors %}
+              <div class="form-error show"><i class="fas fa-exclamation-circle me-1"></i>{{ form.message.errors.0 }}</div>
+              {% endif %}
+            </div>
+
+            <button type="submit" class="btn-primary-custom w-100" style="text-align:center; padding:14px;">
+              <i class="fas fa-paper-plane me-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

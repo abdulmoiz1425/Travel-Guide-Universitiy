@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Planner — Pakistan Travel Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-custom navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <div class="brand-icon"><i class="fas fa-compass"></i></div>
+        Pak<span>Travel</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html"><i class="fas fa-map-marker-alt me-1"></i>Destinations</a></li>
+          <li class="nav-item"><a class="nav-link active" href="trip-planner.html"><i class="fas fa-route me-1"></i>Trip Planner</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn-primary-custom" href="trip-list.html"><i class="fas fa-list me-1"></i> My Trips</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <div class="page-header">
+    <div class="container">
+      <h1><i class="fas fa-route me-2"></i>Create a New Trip</h1>
+      <p>Plan your perfect Pakistan adventure — set destinations, dates, and number of travelers</p>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+
+        <!-- Form Column -->
+        <div class="col-lg-7">
+          <div class="planner-form-card">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;flex-shrink:0;">
+                <i class="fas fa-route"></i>
+              </div>
+              <div>
+                <h4 style="margin:0; font-size:1.2rem; color:var(--primary);">Trip Details</h4>
+                <p style="margin:0; font-size:0.82rem; color:var(--gray-text);">Fill in all fields to create your trip</p>
+              </div>
+            </div>
+
+            <form id="tripForm" novalidate>
+
+              <!-- Trip Name -->
+              <div class="form-group-custom">
+                <label class="form-label-custom" for="tripName">
+                  Trip Name <span>*</span>
+                </label>
+                <input type="text" class="form-control-custom" id="tripName"
+                  placeholder="e.g. Northern Pakistan Adventure 2026" />
+                <div class="form-error" id="tripNameError">
+                  <i class="fas fa-exclamation-circle me-1"></i>Trip name is required.
+                </div>
+              </div>
+
+              <!-- Select Destinations -->
+              <div class="form-group-custom">
+                <label class="form-label-custom" for="destinations">
+                  Select Destinations <span>*</span>
+                </label>
+                <select class="multi-select-custom" id="destinations" multiple>
+                  <optgroup label="Northern Areas">
+                    <option value="hunza">Hunza Valley</option>
+                    <option value="fairy-meadows">Fairy Meadows</option>
+                    <option value="skardu">Skardu</option>
+                    <option value="gilgit">Gilgit</option>
+                    <option value="khunjerab">Khunjerab Pass</option>
+                  </optgroup>
+                  <optgroup label="Punjab">
+                    <option value="lahore">Lahore</option>
+                    <option value="islamabad">Islamabad</option>
+                    <option value="taxila">Taxila</option>
+                    <option value="badshahi">Badshahi Mosque</option>
+                    <option value="shalimar">Shalimar Gardens</option>
+                  </optgroup>
+                  <optgroup label="Khyber Pakhtunkhwa">
+                    <option value="swat">Swat Valley</option>
+                    <option value="naran">Naran & Kaghan</option>
+                    <option value="peshawar">Peshawar</option>
+                    <option value="chitral">Chitral</option>
+                  </optgroup>
+                  <optgroup label="Sindh">
+                    <option value="karachi">Karachi</option>
+                    <option value="mohenjo">Mohenjo-daro</option>
+                    <option value="hyderabad">Hyderabad</option>
+                  </optgroup>
+                  <optgroup label="Balochistan">
+                    <option value="quetta">Quetta & Ziarat</option>
+                    <option value="gwadar">Gwadar</option>
+                    <option value="makran">Makran Coastal Highway</option>
+                  </optgroup>
+                </select>
+                <div class="form-hint">
+                  <i class="fas fa-info-circle me-1"></i>
+                  Hold <kbd>Ctrl</kbd> (Windows) or <kbd>Cmd</kbd> (Mac) to select multiple destinations.
+                </div>
+                <div class="form-error" id="destinationsError">
+                  <i class="fas fa-exclamation-circle me-1"></i>Please select at least one destination.
+                </div>
+              </div>
+
+              <!-- Date Row -->
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom" for="startDate">
+                      Start Date <span>*</span>
+                    </label>
+                    <input type="date" class="form-control-custom" id="startDate" />
+                    <div class="form-error" id="startDateError">
+                      <i class="fas fa-exclamation-circle me-1"></i>Start date is required.
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom" for="endDate">
+                      End Date <span>*</span>
+                    </label>
+                    <input type="date" class="form-control-custom" id="endDate" />
+                    <div class="form-error" id="endDateError">
+                      <i class="fas fa-exclamation-circle me-1"></i>End date must be after start date.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Travelers -->
+              <div class="form-group-custom">
+                <label class="form-label-custom" for="travelers">
+                  Number of Travelers <span>*</span>
+                </label>
+                <div class="d-flex align-items-center gap-3">
+                  <button type="button" class="btn-secondary-custom"
+                    style="padding:8px 16px; border-radius:8px;"
+                    onclick="changeTravelers(-1)">
+                    <i class="fas fa-minus"></i>
+                  </button>
+                  <input type="number" class="form-control-custom" id="travelers"
+                    value="2" min="1" max="50"
+                    style="text-align:center; max-width:100px; font-weight:700; font-size:1.1rem;" />
+                  <button type="button" class="btn-secondary-custom"
+                    style="padding:8px 16px; border-radius:8px;"
+                    onclick="changeTravelers(1)">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+                <div class="form-error" id="travelersError">
+                  <i class="fas fa-exclamation-circle me-1"></i>At least 1 traveler is required.
+                </div>
+              </div>
+
+              <!-- Trip Preview Box -->
+              <div id="tripPreview" class="hidden"
+                style="background:linear-gradient(135deg,rgba(26,60,94,0.06),rgba(26,60,94,0.12));
+                       border-radius:var(--border-radius); padding:20px; margin:1.5rem 0;
+                       border-left:4px solid var(--primary);">
+                <p style="font-size:0.85rem; font-weight:700; color:var(--primary); margin-bottom:12px;">
+                  <i class="fas fa-eye me-2"></i>Trip Preview
+                </p>
+                <div class="row g-2" style="font-size:0.85rem;">
+                  <div class="col-6">
+                    <span style="color:var(--gray-text);">Duration:</span>
+                    <strong id="previewDuration" style="color:var(--primary); margin-left:6px;">—</strong>
+                  </div>
+                  <div class="col-6">
+                    <span style="color:var(--gray-text);">Travelers:</span>
+                    <strong id="previewTravelers" style="color:var(--primary); margin-left:6px;">2</strong>
+                  </div>
+                  <div class="col-12">
+                    <span style="color:var(--gray-text);">Dates:</span>
+                    <strong id="previewDates" style="color:var(--primary); margin-left:6px;">—</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="d-flex gap-3 mt-4">
+                <button type="submit" class="btn-primary-custom flex-fill" style="text-align:center;">
+                  <i class="fas fa-paper-plane me-2"></i>Create Trip & Build Itinerary
+                </button>
+                <a href="trip-list.html" class="btn-secondary-custom" style="white-space:nowrap;">
+                  <i class="fas fa-list me-2"></i>My Trips
+                </a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="col-lg-4 col-md-8">
+
+          <!-- How it Works -->
+          <div class="info-card mb-4">
+            <div class="info-card-title">
+              <i class="fas fa-question-circle"></i> How It Works
+            </div>
+            <div class="d-flex flex-column gap-3">
+              <div style="display:flex; gap:14px; align-items:flex-start;">
+                <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">1</div>
+                <div>
+                  <strong style="font-size:0.9rem; color:var(--primary);">Create your trip</strong>
+                  <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">Name your trip, pick destinations, and set your travel dates.</p>
+                </div>
+              </div>
+              <div style="display:flex; gap:14px; align-items:flex-start;">
+                <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">2</div>
+                <div>
+                  <strong style="font-size:0.9rem; color:var(--primary);">Build your itinerary</strong>
+                  <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">Add day-by-day activities, times, and notes for each destination.</p>
+                </div>
+              </div>
+              <div style="display:flex; gap:14px; align-items:flex-start;">
+                <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">3</div>
+                <div>
+                  <strong style="font-size:0.9rem; color:var(--primary);">Track your budget</strong>
+                  <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">Add expenses by category and see your total trip cost instantly.</p>
+                </div>
+              </div>
+              <div style="display:flex; gap:14px; align-items:flex-start;">
+                <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0;">4</div>
+                <div>
+                  <strong style="font-size:0.9rem; color:var(--primary);">Travel & enjoy!</strong>
+                  <p style="font-size:0.82rem; color:var(--gray-text); margin:2px 0 0;">Your trip is saved and accessible anytime from My Trips.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tips -->
+          <div class="info-card">
+            <div class="info-card-title">
+              <i class="fas fa-lightbulb"></i> Planning Tips
+            </div>
+            <ul style="font-size:0.85rem; color:var(--dark-text); list-style:none; padding:0;">
+              <li style="padding:8px 0; border-bottom:1px solid var(--gray-mid); display:flex; gap:10px; align-items:flex-start;">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:2px; flex-shrink:0;"></i>
+                Allow at least 3–4 days for Northern Pakistan to avoid rushing
+              </li>
+              <li style="padding:8px 0; border-bottom:1px solid var(--gray-mid); display:flex; gap:10px; align-items:flex-start;">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:2px; flex-shrink:0;"></i>
+                Book accommodation in advance during peak season (June–August)
+              </li>
+              <li style="padding:8px 0; border-bottom:1px solid var(--gray-mid); display:flex; gap:10px; align-items:flex-start;">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:2px; flex-shrink:0;"></i>
+                Include buffer days in case of weather or road delays
+              </li>
+              <li style="padding:8px 0; display:flex; gap:10px; align-items:flex-start;">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:2px; flex-shrink:0;"></i>
+                Budget PKR 5,000–8,000 per person per day for a comfortable trip
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="brand-icon"><i class="fas fa-compass"></i></div>
+            Pak<span>Travel</span>
+          </div>
+          <p class="footer-desc">Your ultimate guide to exploring Pakistan's extraordinary destinations.</p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="trip-planner.html">Trip Planner</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Explore Regions</h6>
+          <ul class="footer-links">
+            <li><a href="#">Northern Areas</a></li>
+            <li><a href="#">Punjab</a></li>
+            <li><a href="#">Sindh</a></li>
+            <li><a href="#">Balochistan</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6>Contact Us</h6>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@paktravel.guide</span></div>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Lahore, Pakistan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 PakTravel Guide. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/main.js"></script>
+</body>
+</html>
